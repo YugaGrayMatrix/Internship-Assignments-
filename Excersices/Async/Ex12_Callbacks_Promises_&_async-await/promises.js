@@ -29,7 +29,7 @@ const checkLogin = new Promise((resolve, reject) => {
     if (password === storedPassword) {
       resolve(`Logged in successfully, welcome back ${userName}!!`);
     } else if(password !== storedPassword) {
-      resolve("Unauthorized: Password does not match");
+      reject(new Error("Authentication Error: Invalid password or username"));
     } else {
       reject(new Error("400 Bad Request"))
     }

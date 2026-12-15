@@ -8,6 +8,8 @@ async function fetchData(){
     } catch (error) {
         console.error("Error fetching data:", error);
         throw error;
+    } finally {
+        console.log(" Only signle user found with the username Yug1020");
     }
 }
 
