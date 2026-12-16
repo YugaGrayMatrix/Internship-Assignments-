@@ -7,4 +7,3 @@ function increment() {
 }
 
 module.exports = { count, increment };
-

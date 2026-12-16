@@ -2,7 +2,7 @@
 const user = "Global Alice";
 
 function printUser() {
-  console.log(user); 
+  console.log(user);
 }
 
 function runApp() {
@@ -13,15 +13,14 @@ function runApp() {
 
 runApp(); // Output: "Global Alice"
 
-
 //code 2
 var b = 10;
 
-function a(){
-    function c(){
-        console.log("local b:", b);
-    }
-    c();
+function a() {
+  function c() {
+    console.log("local b:", b);
+  }
+  c();
 }
 
 var b = 20;

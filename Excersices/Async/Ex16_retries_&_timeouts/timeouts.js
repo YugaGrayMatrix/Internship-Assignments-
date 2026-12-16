@@ -1,7 +1,6 @@
 async function fetchData(input, ms) {
   console.log("Loading...");
   try {
-    
     const user = await fetch(`https://api.github.com/users/${input}`, {
       signal: AbortSignal.timeout(ms),
     });
@@ -14,7 +13,7 @@ async function fetchData(input, ms) {
     return data;
   } catch (error) {
     if (error.name === "TimeoutError") {
-      console.error("Error:- Request timed out after "+ms+ " ms");
+      console.error("Error:- Request timed out after " + ms + " ms");
     } else {
       console.error("Error:-", error.message);
     }

@@ -1,18 +1,18 @@
 let nameObj = {
-    name: "Tony"
-}
- 
+  name: "Tony",
+};
+
 let PrintName = {
-    name: "steve",
-    sayHi: function (age) {
-        console.log(this.name + " age is " + age);
-    }
-}
- 
+  name: "steve",
+  sayHi: function (age) {
+    console.log(this.name + " age is " + age);
+  },
+};
+
 const newFunc = PrintName.sayHi.bind(nameObj, 26);
-newFunc()
+newFunc();
 
 // PrintName.sayHi.bind(nameObj, 26)()
- 
+
 PrintName.sayHi.call(nameObj, 24);
 PrintName.sayHi.apply(nameObj, [22]);

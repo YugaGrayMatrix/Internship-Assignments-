@@ -1,4 +1,3 @@
-
 // var checkEvenOdd = new Promise(
 //   (resolve, reject) => {
 //     console.log("Promise is created");
@@ -28,10 +27,10 @@ const checkLogin = new Promise((resolve, reject) => {
   setTimeout(() => {
     if (password === storedPassword) {
       resolve(`Logged in successfully, welcome back ${userName}!!`);
-    } else if(password !== storedPassword) {
+    } else if (password !== storedPassword) {
       reject(new Error("Authentication Error: Invalid password or username"));
     } else {
-      reject(new Error("400 Bad Request"))
+      reject(new Error("400 Bad Request"));
     }
   }, 2000);
 });

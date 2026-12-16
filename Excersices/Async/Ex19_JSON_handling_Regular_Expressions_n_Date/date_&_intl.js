@@ -1,6 +1,6 @@
 // Capture the current date and time
 const nowDate = new Date();
-const nowTime = nowDate.getTime()
+const nowTime = nowDate.getTime();
 
 // Format current date & time in IST (Asia/Kolkata)
 const formattedDate = new Intl.DateTimeFormat("en-IN", {
@@ -20,6 +20,5 @@ const price = new Intl.NumberFormat("en-IN", {
 }).format(1499.5);
 
 console.log(formattedDate);
-console.log(istTime)
-console.log(price);         // ₹1,499.50
-
+console.log(istTime);
+console.log(price); // ₹1,499.50
