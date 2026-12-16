@@ -1,0 +1,3 @@
+// const bad_name =   123
+const badName = 123;
+console.log(badName);
