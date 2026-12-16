@@ -4,16 +4,16 @@ const user = {
  
     welcome: function(){
         console.log(this.firstName, "Welcome to GrayMatrix")
-        console.log(this)
+        console.log("following is this logs", this)
     }
 }
  
-// user.welcome()
-// user.firstName = "sam"
-// user.welcome()
+user.welcome()
+user.firstName = "sam"
+user.welcome()
  
 function test() {
-    console.log(this)
+    console.log(this) //usually this points to global environment
 }
  
 test()

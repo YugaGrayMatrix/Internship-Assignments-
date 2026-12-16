@@ -42,7 +42,10 @@ obj.age = 23;
 console.log(obj);
 
 console.log("\n iii) Adding new properties to an object")
-obj.phone = 8352303040;
+obj.phone = 8352303041;
+
+//another method
+// obj["phone"] = 8352303042;
 
 console.log(obj);
 

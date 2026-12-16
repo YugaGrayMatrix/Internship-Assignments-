@@ -20,6 +20,6 @@ console.log(tail); // [2, 3, 4]
 
 // 3. Rest in object destructuring
 const order = { id: 101, total: 1499, paid: true, currency: "INR" };
-const { id, ...orderDetails } = order;
-console.log("orderId:",id);
+const { total, ...orderDetails } = order;
+console.log("orderTotal:",total);
 console.log("Order Details:", orderDetails);

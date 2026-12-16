@@ -41,5 +41,5 @@ checkLogin
     console.log("Promise resolved with data:", data);
   })
   .catch((err) => {
-    console.error("Promise rejected with error:", err.message);
+    console.error("status 400 something went wrong");
   });

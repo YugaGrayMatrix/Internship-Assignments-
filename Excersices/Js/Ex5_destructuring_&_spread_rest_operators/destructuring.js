@@ -8,6 +8,8 @@ console.log(second); // "green"
 const [,, third] = colors;
 console.log(third);  // "blue"
 
+console.log("NOTE:- If we call element out of arr length then it will throw undefined")
+
 // but this won't permanently change the array, it just creates a new variable with the value of the forth item in the array
 const [firstColor, secondColor, thirdColor, fourth = "yellow"] = colors;
 console.log(fourth); // "yellow"

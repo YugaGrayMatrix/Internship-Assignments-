@@ -1,17 +1,17 @@
-// //code 1
-// const user = "Global Alice";
+//code 1
+const user = "Global Alice";
 
-// function printUser() {
-//   console.log(user); 
-// }
+function printUser() {
+  console.log(user); 
+}
 
-// function runApp() {
-//   const user = "Local Bob";
-//   console.log(user);
-//   printUser(); // Called inside runApp, NOT defined here
-// }
+function runApp() {
+  const user = "Local Bob";
+  console.log(user);
+  printUser(); // This will log "GLobal Alice" bcoz it has been called here but not created inside runApp, so its lexical parent will be Global which contain Global alice.
+}
 
-// runApp(); // Output: "Global Alice"
+runApp(); // Output: "Global Alice"
 
 
 //code 2

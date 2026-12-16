@@ -7,9 +7,10 @@ async function fetchSwiggyRestaurants() {
   }
 );
 
-  if (!response.ok) {
-    throw new Error(`HTTP error! Status: ${response.status}`);
-  }
+  if (response.status !== 200) //another condition to check response (!response.ok) 
+    {
+        throw new Error(`HTTP error! Status: ${response.status}`);
+    }
 
   const res = await response.json();
   const cards = res?.data?.cards ?? [];
@@ -23,8 +24,8 @@ async function fetchSwiggyRestaurants() {
     restaurantCard?.card?.card?.gridElements?.infoWithStyle?.restaurants?.[0]?.info
       ?.name;
 
-//   console.log(firstRestaurantName ?? "No restaurant is online");
-  console.log(null ?? "No restaurant is online");
+  console.log(firstRestaurantName ?? "No restaurant is online");
+//   console.log(null ?? "No restaurant is online");
 }
 
 var swiggy = fetchSwiggyRestaurants();
