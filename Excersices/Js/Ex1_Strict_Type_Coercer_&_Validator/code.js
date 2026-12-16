@@ -28,7 +28,7 @@ if (symbol1 !== symbol2){
     console.log("symbol1 and symbol2 are not equal only their label matched")
 }
 
-console.log(symbol1.description === symbol2.description);
+console.log("is symbol label/description same or equal ? =>", symbol1.description === symbol2.description);
 
 console.log("\nLogging all non-primitive data types")
 
@@ -47,9 +47,12 @@ var n = () => {
 console.log(n(), " = ", "I am", typeof(n));
 
 // coercion
-console.log("checking coercion")
+console.log("\nchecking coercion...")
 var num = 42;
 var str = "42";
 console.log(num === parseInt(str), " = ", "Strict equality check");
 console.log(num == str, " = ", "Loose equality check");
 
+console.log("loose eql check btwn null & undefined is =>", null == undefined)
+
+console.log("5 > 3 > 2 =>", 5 > 3 > 2)
