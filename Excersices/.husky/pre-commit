@@ -1,0 +1,1 @@
+cd Excersices && npx lint-staged
