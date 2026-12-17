@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Node.js Debugger</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="debug-container">
+    <h1>Node.js Debug Console</h1>
+
+    <div class="control-group">
+      <input type="text" id="endpoint" value="http://localhost:3000/api/test" placeholder="API Endpoint URL" />
+      <select id="method">
+        <option value="GET">GET</option>
+        <option value="POST">POST</option>
+        <option value="PUT">PUT</option>
+        <option value="DELETE">DELETE</option>
+      </select>
+      <button id="send-btn">Send Request</button>
+    </div>
+
+    <div class="panel">
+      <label for="payload">Request Body (JSON)</label>
+      <textarea id="payload" rows="5">{ "test": true, "message": "Hello Node" }</textarea>
+    </div>
+
+    <div class="panel">
+      <div class="output-header">
+        <label>Response / Output</label>
+        <span id="status-badge" class="badge">Idle</span>
+      </div>
+      <pre id="output">Click "Send Request" to view output...</pre>
+    </div>
+  </div>
+
+  <script>
+    const sendBtn = document.getElementById('send-btn');
+    const output = document.getElementById('output');
+    const statusBadge = document.getElementById('status-badge');
+
+    sendBtn.addEventListener('click', async () => {
+      const url = document.getElementById('endpoint').value;
+      const method = document.getElementById('method').value;
+      const payload = document.getElementById('payload').value;
+
+      statusBadge.textContent = 'Loading...';
+      statusBadge.className = 'badge loading';
+      output.textContent = 'Sending request...';
+
+      try {
+        const options = { method, headers: { 'Content-Type': 'application/json' } };
+        if (method !== 'GET' && method !== 'DELETE') {
+          options.body = payload;
+        }
+
+        const res = await fetch(url, options);
+        const text = await res.text();
+
+        statusBadge.textContent = `${res.status} ${res.statusText}`;
+        statusBadge.className = res.ok ? 'badge success' : 'badge error';
+
+        try {
+          // Pretty-print if the response is JSON
+          output.textContent = JSON.stringify(JSON.parse(text), null, 2);
+        } catch {
+          output.textContent = text;
+        }
+      } catch (err) {
+        statusBadge.textContent = 'Network Error';
+        statusBadge.className = 'badge error';
+        output.textContent = err.toString();
+      }
+    });
+  </script>
+</body>
+</html>
