@@ -1,0 +1,42 @@
+Event Loop in JavaScript
+==========================
+
+Core Purpose
+------------
+Enables asynchronous programming in single-threaded JavaScript, allowing it to handle tasks like API calls, user events, and timeouts without blocking the main thread or pausing execution.
+
+Synchronous Execution
+---------------------
+By default, JavaScript executes code synchronously in a single thread.
+
+
+How the Event Loop Works
+------------------------
+* Call Stack: Manages function execution in Last-In, First-Out (LIFO) order.
+* Web APIs (Background Tasks): Handle non-blocking operations such as setTimeout, setInterval, fetch, and DOM events.
+* Callback Queue (Task Queue): Stores callbacks from completed asynchronous operations.
+* Microtask Queue: Holds Promises (.then(), .catch(), .finally()) and other microtasks. It is always fully executed (drained) before moving to the next macrotask.
+* Event Loop: Continuously monitors the Call Stack; whenever the stack is empty, it moves pending tasks from the queues to the stack for execution.
+
+
+Common Issues Related to the Event Loop
+---------------------------------------
+1. Blocking the Main Thread
+   Heavy computations or infinite loops keep the Call Stack busy and block the event loop, causing the browser or app to freeze and preventing UI updates, callbacks, and timers from running.
+
+2. Delayed Execution of Timers
+   A timer like setTimeout does not guarantee execution after the exact specified delay if a blocking task is occupying the Call Stack.
+
+3. Priority of Microtasks Over Callbacks
+   Microtasks in the microtask queue always execute before callbacks in the callback (macrotask) queue—even if a timer is set with a 0ms delay.
+
+4. Callback Hell
+   Excessive nested callbacks make code difficult to read and maintain; Promises or async/await should be used instead.
+
+
+Best Practices for Working with the Event Loop
+----------------------------------------------
+* Use Asynchronous Operations: Avoid blocking the event loop with synchronous file reads or complex calculations.
+* Optimize Long-Running Tasks: Offload CPU-intensive tasks to worker threads or child processes.
+* Use Microtasks Wisely: Excessive microtasks can delay other queued operations because the microtask queue must be fully cleared first.
+* Debug Using Performance Tools: Monitor event loop behavior using Node.js Performance Hooks and the Chrome DevTools profiler.
