@@ -19,3 +19,5 @@ function test() {
 test();
 //this points to current context
 //Works in objects only
+
+export {test, user}

@@ -43,3 +43,19 @@ console.log(name); // "Yug"
 
 // const nums = [10, 20, 30];
 // console.log(Math.max(...nums)); // 30 (same as Math.max(10, 20, 30))
+
+export {
+  colors,
+  first,
+  firstColor,
+  firstName,
+  fourth,
+  location,
+  name,
+  role,
+  second,
+  secondColor,
+  third,
+  thirdColor,
+  user,
+};

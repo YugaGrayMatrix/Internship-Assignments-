@@ -32,4 +32,6 @@ async function fetchSwiggyRestaurants() {
   //   console.log(null ?? "No restaurant is online");
 }
 
-var swiggy = fetchSwiggyRestaurants();
+const swiggy = fetchSwiggyRestaurants();
+
+export { fetchSwiggyRestaurants, swiggy };

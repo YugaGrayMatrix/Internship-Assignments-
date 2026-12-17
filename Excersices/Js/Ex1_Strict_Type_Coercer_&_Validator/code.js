@@ -1,22 +1,22 @@
 console.log("\nLogging all primitive data types\n");
 
-var n = 42;
-console.log(n, " = ", "I am integer", typeof n);
+var numberValue = 42;
+console.log(numberValue, " = ", "I am integer", typeof numberValue);
 
-var n = 3.14;
-console.log(n, " = ", "I am float", typeof n);
+var floatValue = 3.14;
+console.log(floatValue, " = ", "I am float", typeof floatValue);
 
-var n = true;
-console.log(n, " = ", "I am", typeof n);
+var boolean = true;
+console.log(boolean, " = ", "I am", typeof boolean);
 
-var n = "Hello, World!";
-console.log(n, " = ", "I am string", typeof n);
+var string = "Hello, World!";
+console.log(string, " = ", "I am string", typeof string);
 
 var newValue;
 console.log(newValue, " = ", "I am undefined", typeof newValue);
 
-var n = null;
-console.log(n, " = ", "I am null", typeof n);
+var nullValue = null;
+console.log(nullValue, " = ", "I am null", typeof nullValue);
 
 var symbol1 = Symbol("Unique Identifier");
 console.log(symbol1, " = ", "I am", typeof symbol1);
@@ -35,19 +35,19 @@ console.log(
 
 console.log("\nLogging all non-primitive data types");
 
-var n = {
+var objValue = {
   name: "Amit",
   age: 25,
 };
-console.log(n, " = ", "I am", typeof n);
+console.log(objValue, " = ", "I am", typeof objValue);
 
-var n = [1, 2, 3, 4, 5];
-console.log(n, " = ", "I am array of type", typeof n);
+var arrValue = [1, 2, 3, 4, 5];
+console.log(arrValue, " = ", "I am array of type", typeof arrValue);
 
-var n = () => {
+var funcName = () => {
   console.log("I am a function");
 };
-console.log(n(), " = ", "I am", typeof n);
+console.log(funcName(), " = ", "I am", typeof funcName);
 
 // coercion
 console.log("\nchecking coercion...");
@@ -59,3 +59,28 @@ console.log(num == str, " = ", "Loose equality check");
 console.log("loose eql check btwn null & undefined is =>", null == undefined);
 
 console.log("5 > 3 > 2 =>", 5 > 3 > 2);
+
+const strictEqualityResult = num === parseInt(str, 10);
+const looseEqualityResult = num == str;
+const nullUndefinedLooseResult = null == undefined;
+const chainedComparisonResult = 5 > 3 > 2;
+
+export {
+  arrValue,
+  boolean,
+  chainedComparisonResult,
+  floatValue,
+  funcName,
+  looseEqualityResult,
+  newValue,
+  nullUndefinedLooseResult,
+  nullValue,
+  num,
+  numberValue,
+  objValue,
+  str,
+  strictEqualityResult,
+  string,
+  symbol1,
+  symbol2,
+};

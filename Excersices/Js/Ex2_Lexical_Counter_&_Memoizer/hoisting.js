@@ -17,3 +17,5 @@ function hoistMe() {
 console.log(
   "Hoisting is possible due to sequential execution of code. JS scan the code and save it in memory called variable environment and then start execution on  known as thread of execution."
 );
+
+export { a, hoistMe };

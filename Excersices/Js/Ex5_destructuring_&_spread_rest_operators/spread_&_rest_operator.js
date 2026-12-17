@@ -22,3 +22,16 @@ const order = { id: 101, total: 1499, paid: true, currency: "INR" };
 const { total, ...orderDetails } = order;
 console.log("orderTotal:", total);
 console.log("Order Details:", orderDetails);
+
+export {
+  baseCart,
+  fullCart,
+  head,
+  nums,
+  order,
+  orderDetails,
+  tail,
+  total,
+  updatedUser,
+  user,
+};

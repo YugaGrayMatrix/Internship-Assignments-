@@ -23,6 +23,8 @@ function a() {
   c();
 }
 
-var b = 20;
 a();
+var b = 20;
 console.log("global b:", b);
+
+export { a, b, printUser, runApp, user };

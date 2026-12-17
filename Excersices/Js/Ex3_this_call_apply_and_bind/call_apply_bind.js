@@ -16,3 +16,6 @@ newFunc();
 
 PrintName.sayHi.call(nameObj, 24);
 PrintName.sayHi.apply(nameObj, [22]);
+
+
+export {nameObj, PrintName, newFunc}

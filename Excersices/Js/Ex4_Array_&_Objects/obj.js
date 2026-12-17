@@ -7,71 +7,85 @@ console.log(
 console.log("Object can not be null or undefined.");
 
 console.log("Normal object creation");
-var obj = {
+var objectLiteral = {
   name: "Sourav",
   age: 23,
   job: "Developer",
 };
-console.log(obj);
+console.log(objectLiteral);
 
 console.log("\nObject creation using new keyword");
 
-var obj = new Object();
-((obj.name = "Sourav"), (obj.age = 23), (obj.job = "Developer"));
+var objectFromConstructor = new Object();
+((objectFromConstructor.name = "Sourav"),
+  (objectFromConstructor.age = 23),
+  (objectFromConstructor.job = "Developer"));
 
-console.log(obj);
+console.log(objectFromConstructor);
 
 console.log("\n Following are the basic operations on objects");
 
 console.log("i) Accessing object properties");
-var obj = { name: "Ram", age: 23 };
+var objectForOperations = { name: "Ram", age: 23 };
 
 // Using Dot Notation
-console.log(obj.name);
+console.log(objectForOperations.name);
 
 // Using Bracket Notation
-console.log(obj["age"]);
+console.log(objectForOperations["age"]);
 
 console.log("\n ii) Modifying object properties");
 
-console.log(obj);
+console.log(objectForOperations);
 
-obj.age = 23;
-console.log(obj);
+objectForOperations.age = 23;
+console.log(objectForOperations);
 
 console.log("\n iii) Adding new properties to an object");
-obj.phone = 8352303041;
+objectForOperations.phone = 8352303041;
 
 //another method
-// obj["phone"] = 8352303042;
+// objectForOperations["phone"] = 8352303042;
 
-console.log(obj);
+console.log(objectForOperations);
 
 console.log("\n iv) Deleting properties from an object");
-delete obj.phone;
-console.log(obj);
+delete objectForOperations.phone;
+console.log(objectForOperations);
 
 console.log("\n v) Checking if a property exists in an object");
-if ("name" in obj) {
+if ("name" in objectForOperations) {
   console.log("Property exists");
 }
 // method 2
-console.log("name" in obj);
+console.log("name" in objectForOperations);
 
 // method 3
-console.log(obj.hasOwnProperty("name"));
+console.log(objectForOperations.hasOwnProperty("name"));
 
 console.log("\n vi) Merging two objects");
-var obj2 = { phone: 8352303040, address: "Mumbai" };
+var objectToMerge = { phone: 8352303040, address: "Mumbai" };
 
 //method 1
-var mergedObj = Object.assign(obj, obj2);
+var mergedObjectWithAssign = Object.assign(
+  objectForOperations,
+  objectToMerge
+);
 
 //method 2
-var mergedObj2 = { ...obj, ...obj2 };
-console.log(mergedObj);
-console.log(mergedObj2);
+var mergedObjectWithSpread = { ...objectForOperations, ...objectToMerge };
+console.log(mergedObjectWithAssign);
+console.log(mergedObjectWithSpread);
 
 console.log("\n vii) length of an object");
 
-console.log(Object.keys(obj).length);
+console.log(Object.keys(objectForOperations).length);
+
+export {
+  mergedObjectWithAssign,
+  mergedObjectWithSpread,
+  objectForOperations,
+  objectFromConstructor,
+  objectLiteral,
+  objectToMerge,
+};
