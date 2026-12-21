@@ -1,0 +1,23 @@
+The Dependencies have four different types.
+
+Dependencies :- 1. devDependencies
+                2. Dependencies
+                3. peerDependencies
+                4. transitiveDependencies
+
+devDependencies:- Developer devependencies consists dependencies require for development, deployment and testig puropses
+Dependencies:- Dependencies consists of tools that are essential to run developed application. These usually work as metadata for other developers to install and run application.
+peerDependencies:- peerDependencies consists of all the packages that are exactly required in the project with exact version.
+transitiveDependencies:- These are dependencies which are require to run essential dependencies. We do not require these to run or deploye/developed application but it is require to make essential dependencies to work.
+
+devDependencies:- Auto save as "devDependencies" object in package.json file.
+Dependencies:- Auto save as "dependencies" object in package.json file.
+peerDependencies:- Developer have to save them manually by creating "peerDependencies" object.
+transitiveDependencies:- auto install as require by necessary dependencies.
+
+ways to install 
+devDependencies:-   1. npm i -D <tool_name>
+                    2. npm install <tool_name> --save-dev
+
+Dependencies:- 1. npm i 
+

@@ -1,0 +1,3 @@
+browse following website to under stand CORS.
+
+https://swiggy-clone-nu-blush.vercel.app/
