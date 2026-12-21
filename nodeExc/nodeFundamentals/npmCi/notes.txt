@@ -1,0 +1,19 @@
+npm ci is the secure and fastest way to download dependencies.
+
+It is secure because it install from package-lock(exact version of dependencies) and faster because 
+unlike npm i it doesn't waste its time on loose version resolution.
+
+operation:- 
+C:\Users\USER\Documents\Internship-Assignments-\nodeExc\nodeFundamentals\Dependencies_&_semVer>npm ci
+
+added 231 packages, and audited 232 packages in 6s
+
+70 packages are looking for funding
+  run `npm fund` for details
+
+2 moderate severity vulnerabilities
+
+To address all issues (including breaking changes), run:
+  npm audit fix --force
+
+Run `npm audit` for details.
