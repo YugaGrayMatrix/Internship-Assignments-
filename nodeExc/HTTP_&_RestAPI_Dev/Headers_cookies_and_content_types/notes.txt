@@ -1,0 +1,23 @@
+HTTP headers:- HTTP header is an addition information pass with http 
+               request and response.
+
+cookie:- cookie is http request's header because every time user 
+            make request to server that request will auto carry 
+            cookies with request.
+
+content-type:- It is the foramte in which HTTP request and response
+                the information.
+                It widely include:- i. application/json
+                                    ii. text/html; charset=UTF-8
+                It also have following types:- i. application/x-www-form-urlencoded
+                                              ii. multipart/form-data
+                                              iii. text/plain
+                                              iv. application/octet-stream
+        
+As shown in attached image file ./image.png we could see some meta data
+about API request and cookie, which contain JWT tokens
+
+NOTES*
+we save JWT token in cookie because of same reason. These token get pass
+with cookie and cookie with http request header. Then server can verify 
+user with JWT body.query.
