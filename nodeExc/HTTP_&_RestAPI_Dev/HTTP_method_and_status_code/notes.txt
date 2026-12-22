@@ -1,0 +1,56 @@
+HTTP (and HTTPS, which is HTTP over TLS encryption) uses methods to define the action a client wants to take and status codes to indicate the server's response.
+
+Common HTTP Methods
+
+Methods (often called verbs) tell the server what to do with a requested resource. [1] (https://xekhai.medium.com/http-methods-and-status-codes-the-essential-guide-for-web-developers-866b5e8de5f9), [2] (https://devhooks.in/blog/what-is-http-how-it-works-explained)
+
+GET	Read data	
+POST :-	Submit data	
+PUT :-	Replace data
+PATCH :- Modify data	
+DELETE :- Remove data	
+HEAD :-	Read headers
+OPTIONS :- Check permissions
+
+
+HTTP Status Code Categories
+
+Status codes are grouped into five classes based on their first digit, as defined by standards like MDN Web Docs:  
+• 1xx (Informational). Request received and the process is continuing (e.g., 100 Continue, 101 Switching Protocols for WebSockets).
+• 2xx (Success). The request was successfully received, understood, and accepted.  3xx (Redirection). Further action is needed to complete the request, usually redirecting to another URL. 
+• 4xx (Client Error). The request has bad syntax, missing credentials, or cannot be fulfilled.
+• 5xx (Server Error). The server failed to fulfill an apparently valid request. 
+
+
+Essential Status Codes to Know
+
+
+2xx: Success
+
+• 200 OK. Standard response for a successful request.
+• 201 Created. Request succeeded and a new resource was created (common after a POST).
+• 204 No Content. Request succeeded, but there is no response body to return (common after a DELETE or PUT).
+
+3xx: Redirection
+
+• 301 Moved Permanently. The resource has permanently moved to a new URL.
+• 302 Found. Temporary redirect to another URL.
+• 304 Not Modified. Tells the browser its cached version is still up-to-date, saving bandwidth.
+
+4xx: Client Errors
+
+• 400 Bad Request. The server cannot understand the request due to malformed syntax or invalid data.
+• 401 Unauthorized. Authentication is required and has failed or not been provided (unauthenticated).
+• 403 Forbidden. The server understands who you are, but you lack permission to access the resource.
+• 404 Not Found. The requested resource does not exist on the server.
+• 405 Method Not Allowed. The endpoint exists, but doesn't support the HTTP method used (e.g., sending a DELETE to a read-only URL).
+• 409 Conflict. The request conflicts with the current state of the server (e.g., registering an email that already exists).
+• 422 Unprocessable Content. The syntax is valid (e.g., valid JSON), but the data fails validation rules.
+• 429 Too Many Requests. The client has hit a rate limit. 
+
+5xx: Server Errors
+
+• 500 Internal Server Error. A generic catch-all error when something unexpected breaks on the server.
+• 502 Bad Gateway. A server acting as a gateway or proxy received an invalid response from an upstream server.
+• 503 Service Unavailable. The server is temporarily down for maintenance or overloaded.
+• 504 Gateway Timeout. A proxy server did not receive a timely response from an upstream server. 
