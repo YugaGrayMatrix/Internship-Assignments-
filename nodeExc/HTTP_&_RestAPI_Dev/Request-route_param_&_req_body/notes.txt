@@ -1,0 +1,29 @@
+1. Request Parameters (Path Parameters)
+
+Request Parameter or Route Parameter is the dynamic variable embedded in route to execute api call or route
+• Syntax: Defined with a colon or curly braces in routes (e.g., /users/:id or /users/{id}).
+
+Here is the example from project:- 
+https://www.devmates.co.in/api/connections/send/connect/6a9d6d7e522dadc55ae5cbb5
+
+6a9d6d7e522dadc55ae5cbb5 is compound id which is require to make connection between two users.
+
+2. Query Parameters
+
+Query parameters are key-value pairs appended to the end of a URL to modify or narrow down the response without changing the core resource being requested.
+• Syntax: Starts with a ?, and multiple parameters are separated by &.
+• Example URL: https://www.devmates.co.in/api/feed?Exp=3
+
+Here user will get filter list of other users over experience of 3yrs
+
+Query parameters mostly use in Filtering, sorting, searching and pagination.
+
+3. Request Body
+
+The request body is the data payload sent behind the scenes in an HTTP request, typically used when creating or updating resources (POST, PUT, PATCH). Because URLs have length limits and shouldn't hold sensitive or deeply nested data, the body handles the heavy lifting.
+• Format: Usually formatted as JSON (matching a Content-Type: application/json header), form data, or raw text/files.
+• Example Request:  You could see the example in attaiched image.
+                    In that image user updated his profile info. Updated info send through Request Body of patch request. 
+                    You could see that request is successful and profile is updated
+
+https://www.devmates.co.in/api/connections/send/connect/6a9d6e02522dadc55ae5cbb6
