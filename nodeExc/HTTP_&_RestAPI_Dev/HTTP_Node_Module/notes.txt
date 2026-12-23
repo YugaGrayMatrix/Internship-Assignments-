@@ -1,0 +1,7 @@
+The Node.js HTTP module is a core built-in module used to create and manage HTTP servers and handle
+client–server communication.
+
+Server Creation: Enables creation of HTTP servers.
+Request Handling: Listens for and processes incoming HTTP requests.
+Response Handling: Sends responses to clients, supporting dynamic content delivery.
+HTTP Method Support: Supports methods such as GET, POST, PUT, DELETE, and others.
