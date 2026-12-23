@@ -1,0 +1,29 @@
+What is standard API response ?
+The industry-wide standard for HTTP API error responses is RFC 9457 (Problem Details for HTTP APIs)
+When returning an error using this standard, set the HTTP header Content-Type: application/problem+json 
+(or application/problem+xml) alongside the appropriate HTTP status code (e.g., 400, 404, 422, 500).
+
+{
+  "type":  A URI reference that uniquely identifies the problem type("https://example.com") it is define by
+           developer for each error,
+  "title": A short, human-readable summary of the problem type that stays the same across every occurrence of this specific error.
+           "Insufficient Funds",
+  "status": The HTTP status code (422),
+  "detail": A human-readable explanation("Your current balance is $30.00, but the transaction costs $50.00."),
+  "instance": A URI reference that identifies the specific occurrence of the problem 
+              (such as a request ID, trace ID, or specific resource path)("/accounts/12345/transactions/98765")
+              define by server,
+  "balance": custom feilds (30.00),
+  "required": custom feilds (50.00)
+}
+
+example:- 
+{
+  "type": "https://example.com",
+  "title": "Insufficient Funds",
+  "status": 422,
+  "detail": "Your current balance is $30.00, but the transaction costs $50.00.",
+  "instance": "/accounts/12345/transactions/98765",
+  "balance": 30.00,
+  "required": 50.00
+}
