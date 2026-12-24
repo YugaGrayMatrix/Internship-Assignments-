@@ -1,0 +1,125 @@
+NOTE:- 
+Exercise is created in "./Express/exercise" project in folder of middlewares and executed in postman.
+The Phots in mentioned in same folder.
+
+## **Middleware in Express.js**
+
+Middleware in Express.js are functions that execute during the **request-response lifecycle** to process requests, modify `req` and `res`, and control application flow.
+
+### **Key Points**
+
+- Executes custom logic when a request arrives.
+- Can access and modify `req` and `res`.
+- Can send a response and end the request-response cycle.
+- Uses `next()` to pass control to the next middleware or route handler.
+- Middleware executes sequentially in the order it is registered.
+
+### **Working of Middleware**
+
+1. Request arrives at the server.
+2. Middleware functions execute one by one.
+3. Each middleware either sends a response or calls `next()`.
+4. If the cycle isn't ended, the request reaches the route handler.
+5. Route handler sends the final response.
+
+### **Types of Middleware**
+
+**1. Application-level Middleware**
+
+- Applies to the entire Express application or specific paths.
+- Registered using `app.use()` or `app.METHOD()`.
+- Used for logging, authentication, and request processing.
+
+Example: Logging every incoming request.
+
+```
+app.use((req, res, next) => {
+    console.log(req.method, req.url);
+    next();
+});
+```
+
+**2. Router-level Middleware**
+
+- Applies only to a specific Express router.
+- Registered using `router.use()` or `router.METHOD()`.
+- Used to manage authentication or authorization for grouped routes.
+
+Example: Protecting user routes.
+
+```
+router.use((req, res, next) => {
+    console.log("User router middleware");
+    next();
+});
+```
+
+**3. Error-handling Middleware**
+
+- Handles errors occurring during request processing.
+- Defined using four parameters: `err, req, res, next`.
+- Usually registered after routes and other middleware.
+- Helps send consistent error responses.
+
+Example:
+
+```
+app.use((err, req, res, next) => {
+    console.error(err);
+    res.status(500).json({
+        message: "Internal Server Error"
+    });
+});
+```
+
+**4. Built-in Middleware**
+
+Express provides built-in middleware for common tasks.
+
+| Middleware             | Purpose                                      |
+| ---------------------- | -------------------------------------------- |
+| `express.json()`       | Parses incoming JSON request bodies.         |
+| `express.urlencoded()` | Parses URL-encoded request bodies.           |
+| `express.static()`     | Serves static files like images, CSS and JS. |
+
+Example:
+
+```
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
+app.use(express.static('public'));
+```
+
+**5. Third-party Middleware**
+
+- Developed by external contributors and installed using npm.
+- Adds extra functionality to Express applications.
+
+| Middleware | Purpose                            |
+| ---------- | ---------------------------------- |
+| Morgan     | HTTP request logging               |
+| CORS       | Controls cross-origin requests     |
+| Helmet     | Adds security-related HTTP headers |
+| Multer     | Handles file uploads               |
+
+Example:
+
+```
+const morgan = require('morgan');
+
+app.use(morgan('dev'));
+```
+
+### **Important:&#x20;**`next()`**&#x20;vs&#x20;**`next(err)`
+
+- `next()` → Passes control to the next middleware.
+- `next(err)` → Passes an error to error-handling middleware.
+- If middleware neither sends a response nor calls `next()`, the request may hang.
+
+### **Interview Important Points**
+
+1. Middleware executes before the final route handler, depending on registration order.
+2. `app.use()` registers middleware.
+3. `next()` passes control to the next middleware.
+4. Error-handling middleware has four parameters.
+5. Middleware is commonly used for authentication, logging, validation, and error handling.
