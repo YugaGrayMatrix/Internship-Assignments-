@@ -1,0 +1,27 @@
+Notes Handling exercises is in ./Express/exercise mini project
+server has been created with port "5873" 
+  --> folder name route handle all the routes 
+    --> For routing and param execise i) helloAdmin and ii) helloUser controller has been created to handle request
+
+This file include theory notes.
+
+Route Parameters in Express.js
+Route parameters are dynamic URL segments defined using : and accessed through req.params. They are used to pass variable data such as user IDs, product IDs, etc.
+
+Types of Route Parameters:
+
+1. Basic Route Parameters
+    i) Capture a single dynamic value from the URL.
+    ii) Accessed using req.params.parameterName.
+2. Optional Route Parameters
+    i) Allow a URL parameter to be omitted.
+    ii) If not provided, you can assign a default value.
+    iii) Note: Optional parameter syntax differs between Express versions.
+3. Multiple Route Parameters
+    i) Allow capturing multiple dynamic values in a single route.
+    ii) Each parameter is accessed separately using req.params.
+Remember:
+    i) : defines a route parameter.
+    ii) req.params stores route parameters.
+    iii) Route parameters are mainly used for identifying specific resources in REST APIs.
+    
