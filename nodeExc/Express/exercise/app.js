@@ -1,5 +1,7 @@
 import express from "express";
-import { allRoutes } from "./src/routes/allRoutes.js"
+import { generalRoutes } from "./src/routes/generalRoutes.js";
+import { ownerRoutes } from "./src/routes/ownerRoutes.js";
+import morgan from 'morgan';
 
 import dotenv from "dotenv";
 dotenv.config();
@@ -8,9 +10,10 @@ const app = express();
 
 
 async function main() {
-    app.use(express.json());
-
-    app.use("/", allRoutes);
+    app.use(express.json()); //Built-in middleware
+    app.use(morgan("dev")); //Third party middleware logs HTTP commands to make debugging easier
+    app.use("/", generalRoutes);
+    app.use("/owner", ownerRoutes); //owner route consist one route lvl middleware
 
     try {
         app.listen(process.env.PORT, () => {
