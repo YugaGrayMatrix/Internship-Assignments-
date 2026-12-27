@@ -12,8 +12,27 @@ const app = express();
 async function main() {
     app.use(express.json()); //Built-in middleware
     app.use(morgan("dev")); //Third party middleware logs HTTP commands to make debugging easier
+    
     app.use("/", generalRoutes);
-    app.use("/owner", ownerRoutes); //owner route consist one route lvl middleware
+    app.use("/owner", ownerRoutes); //owner route consist one route lvl middleware  
+
+    app.use("/{*splat}", (req, res, next) => {
+      const err = new Error(`Can't find ${req.originalUrl} on the server`);
+      err.statusCode = 404;
+      next(err);
+    });
+
+    // 3. centralized error handling 
+    app.use((err, req, res, next) => {
+      err.statusCode = err.status || 500;
+      res.status(statusCode).json({
+        type:`https://www.geeksforgeeks.org/node-js/how-to-create-custom-error-handler-middleware-in-express/`,
+        title: `Can't find on the server`,
+        status: statusCode >= 400 && statusCode < 500 ? statusCode : "error",
+        detail: `requested route is not define on server`,
+        instance: `${req.originalUrl}`
+      });
+    });
 
     try {
         app.listen(process.env.PORT, () => {
