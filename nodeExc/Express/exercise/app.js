@@ -25,10 +25,10 @@ async function main() {
     // 3. centralized error handling 
     app.use((err, req, res, next) => {
       err.statusCode = err.status || 500;
-      res.status(statusCode).json({
+      res.status(err.statusCode).json({
         type:`https://www.geeksforgeeks.org/node-js/how-to-create-custom-error-handler-middleware-in-express/`,
         title: `Can't find on the server`,
-        status: statusCode >= 400 && statusCode < 500 ? statusCode : "error",
+        status: err.statusCode >= 400 && err.statusCode < 500 ? statusCode : "error",
         detail: `requested route is not define on server`,
         instance: `${req.originalUrl}`
       });
