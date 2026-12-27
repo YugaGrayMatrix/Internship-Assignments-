@@ -1,6 +1,6 @@
 NOTE:- 
 Exercise is created in "./Express/exercise" project in folder of middlewares and executed in postman.
-The Phots in mentioned in same folder.
+The Photos is mentioned in same folder.
 
 ## **Middleware in Express.js**
 

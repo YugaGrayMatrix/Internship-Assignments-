@@ -1,0 +1,14 @@
+Async Error Handling:- Handling errors effectively in asynchronous code is crucial for building robust and reliable Node.js 
+                       applications. As Node.js operates asynchronously by default, understanding how to manage errors in 
+                       such an environment can save you from unexpected crashes and ensure a smooth user experience.
+
+                                                                 |----> i. using callback
+There are two ways to handle error in asynchronous operation:----|
+                                                                 |----> ii. using promises
+
+callBack:- A callback function is to perform some operation after the function execution is completed. We can call our callback 
+           function after an asynchronous operation is completed. If there is some error we can call the callback function with
+           that error otherwise we can call it with the error as null and the result of the asynchronous operation as the arguments.
+
+promises:- Promise in Node.js is a way to handle asynchronous operations. Where we return a promise from an asynchronous function, 
+           it can later be consumed using then() method or async/await to get the final value. 

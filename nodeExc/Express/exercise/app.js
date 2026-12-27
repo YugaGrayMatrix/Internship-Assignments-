@@ -1,20 +1,51 @@
 import express from "express";
-import { allRoutes } from "./src/routes/allRoutes.js"
+import { generalRoutes } from "./src/routes/generalRoutes.js";
+import { ownerRoutes } from "./src/routes/ownerRoutes.js";
+import morgan from 'morgan';
+import { cleanEnv, port, str } from "envalid";
 
 import dotenv from "dotenv";
 dotenv.config();
+
+const env = cleanEnv(process.env, {
+    PORT: port(),
+    DEMO_USER: str(),
+    DEMO_PASS: str()
+})
+
+console.log("All environment variable verified ✅")
 
 const app = express();
 
 
 async function main() {
-    app.use(express.json());
+    app.use(express.json()); //Built-in middleware
+    app.use(morgan("dev")); //Third party middleware logs HTTP commands to make debugging easier
+    
+    app.use("/", generalRoutes);
+    app.use("/owner", ownerRoutes); //owner route consist one route lvl middleware  
 
-    app.use("/", allRoutes);
+    app.use("/{*splat}", (req, res, next) => {
+      const err = new Error(`Can't find ${req.originalUrl} on the server`);
+      err.statusCode = 404;
+      next(err);
+    });
+
+    // 3. centralized error handling 
+    app.use((err, req, res, next) => {
+      err.statusCode = err.status || 500;
+      res.status(err.statusCode).json({
+        type:`https://www.geeksforgeeks.org/node-js/how-to-create-custom-error-handler-middleware-in-express/`,
+        title: `Can't find on the server`,
+        status: err.statusCode >= 400 && err.statusCode < 500 ? statusCode : "error",
+        detail: `requested route is not define on server`,
+        instance: `${req.originalUrl}`
+      });
+    });
 
     try {
         app.listen(process.env.PORT, () => {
-            console.log(`Server running on http://localhost:5873`);
+            console.log(`Server running on http://localhost:${process.env.PORT} ✅`);
         });
     } catch (error) {
         console.log("Error", error.message)
