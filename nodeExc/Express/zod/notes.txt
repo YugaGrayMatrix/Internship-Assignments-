@@ -1,0 +1,34 @@
+Zod is implemented in "./exercise/src/validator", "./exercise/src/middleware/validateParams.js" and in generalRoutes of routes
+
+• zod:- Zod is a TypeScript-first (and plain JavaScript-compatible) schema declaration and runtime validation library. 
+       You define a schema once—describing what data should look like—and Zod checks unknown input at runtime, 
+       parses/coerces what you allow, and (in TypeScript) infers the static type directly from that schema.
+ 
+• Why Use Zod, when we can manually check requested data ??
+ ->  i. Single source of truth:- Define the shape once instead of maintaining a TypeScript interface, a manual if check, 
+                              and a doc comment separately.
+ 
+     ii. Runtime safety at boundaries: TypeScript types vanish at runtime; req.body is still untrusted JSON. 
+                                   Zod proves the shape actually matches.
+ 
+     iii.Predictable transformations: Trim strings, lowercase emails, parse query strings into numbers (z.coerce.number()), 
+                                  and strip/enforce unknown keys.
+ 
+     iv. Actionable error trees: Produces structured field-level issues (path, message, code) that map cleanly to 400 / 422 RFC 9457 
+                             Problem Details responses.
+ 
+     v. Zero heavy framework lock-in: Works in Node/Express, React/Next.js, edge workers, and scripts.
+ 
+• Where should I implement zod in controller or in different middlewares ?
+ -> For most Express APIs, a dedicated validation middleware is preferred over putting Zod directly inside the controller—keeping 
+    controllers focused on business/domain logic while invalid shapes fail early at the boundary.
+ 
+     Where the two approaches diverge in practice:-
+ 
+     i. Middleware (validate(schema)): Reusable across routes, keeps controllers thin, and lets next(err) feed your centralized 
+                                       RFC 9457 error handler before any service/DB work runs.
+ 
+     ii. Inside a controller: Sometimes unavoidable when validation depends on runtime/DB state 
+                              (e.g., checking ownership or uniqueness against existing records) or when a one-off endpoint 
+                              needs custom branching.
+

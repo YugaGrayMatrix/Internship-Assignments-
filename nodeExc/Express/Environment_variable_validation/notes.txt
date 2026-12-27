@@ -1,0 +1,12 @@
+For validation we have implemented envalid in app.js, you can start server and see the logs.
+
+• env validation:- Environment variable validation checks that required configuration values 
+                 (like database URLs, ports, and API keys) exist, match expected formats, and coerce to the right types before 
+                 your app starts—failing fast instead of crashing mid-request.
+
+
+• Common approaches (Node / TypeScript)
+->  Schema validation + coercion (e.g., Zod): Define an envSchema, parse process.env at startup, and export a typed env object 
+                                              (or infer types for ProcessEnv).
+    Dedicated env validators (e.g., envalid, env-type-validator, env-validation): Enforce required keys, defaults, enums, and 
+                                                                                  fail-fast exits with less boilerplate.
