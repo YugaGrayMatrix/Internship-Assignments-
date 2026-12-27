@@ -1,0 +1,25 @@
+code execution was performed in ../exercise folder. Inside app.js a error handling middleware has been created and error rail operation was performed.
+
+
+Centralized Error Handling in Express
+Core Concept: A single 4-argument middleware (err, req, res, next) placed at the bottom of your app acts as an exit funnel so routes and controllers don't duplicate error formatting.
+
+Normal Rail vs. Error Rail:
+
+next(err) switches onto the error rail, skipping regular middlewares to hit the next (err, req, res, next) handler.
+
+next() (no argument) drops back onto the normal rail—if called inside an error handler after a failed auth/guard, later normal routes (like GET /profile) can still execute and bypass protection.
+
+Stacked Error Handlers: Multiple 4-argument handlers form a fallback chain; the first can log/enrich an error and forward it via next(err), while a missing return or double write triggers ERR_HTTP_HEADERS_SENT.
+
+Headers Guard: Always check if (res.headersSent) return next(err); at the top of an error handler before calling res.status(...).json(...).
+
+Middleware Ordering:
+
+App-level middleware (express.json(), loggers)
+
+Routers & protected routes
+
+404 catch-all (e.g., app.use("/{*splat}", ...) in Express 5) that creates a 404 error and calls next(err)
+
+Centralized error handler at the bottom
