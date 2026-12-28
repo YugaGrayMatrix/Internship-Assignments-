@@ -1,8 +1,10 @@
 import express from "express";
+import helmet from "helmet";
 import { generalRoutes } from "./src/routes/generalRoutes.js";
 import { ownerRoutes } from "./src/routes/ownerRoutes.js";
 import morgan from 'morgan';
 import { cleanEnv, port, str } from "envalid";
+
 
 import dotenv from "dotenv";
 dotenv.config();
@@ -20,6 +22,7 @@ const app = express();
 
 async function main() {
     app.use(express.json()); //Built-in middleware
+    app.use(helmet()) ; //Built-in middleware 
     app.use(morgan("dev")); //Third party middleware logs HTTP commands to make debugging easier
     
     app.use("/", generalRoutes);

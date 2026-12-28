@@ -1,0 +1,15 @@
+The helmet has been implemented into app.js. Before and after helmet implementation headers has been noted
+and respected pictures(After_Helmet.png and Before_helmet.png) are attached in same folder.
+
+Helmet:- Helmet.js is a Node.js module that helps in securing HTTP headers. It is implemented in express 
+         applications. Therefore, we can say that helmet.js helps in securing express applications.
+         It sets up various HTTP headers to prevent attacks like Cross-Site-Scripting(XSS), clickjacking, etc.
+         
+         Helmet provide major security to following headers.
+         i.  connection
+         ii. date
+         iii.etag
+         iv. keep-alive
+         v.  x-powered-by
+
+
