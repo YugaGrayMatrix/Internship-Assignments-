@@ -1,0 +1,64 @@
+import express from "express";
+import helmet from "helmet";
+import { generalRoutes } from "./src/routes/generalRoutes.js";
+import { ownerRoutes } from "./src/routes/ownerRoutes.js";
+import morgan from 'morgan';
+import { cleanEnv, port, str } from "envalid";
+import cors from "cors";
+import compression from "compression";
+
+
+import dotenv from "dotenv";
+dotenv.config();
+
+const env = cleanEnv(process.env, {
+    PORT: port(),
+    DEMO_USER: str(),
+    DEMO_PASS: str()
+})
+
+console.log("All environment variable verified ✅")
+
+const app = express();
+app.use(cors({
+    origin: "http://127.0.0.1:5500",
+    credentials: true,
+}))
+
+
+async function main() {
+    app.use(express.json()); //Built-in middleware
+    app.use(express.urlencoded({ extended: false})); //For parsing the form type into backend
+    app.use(compression()); //Built-in middleware 
+    app.use(helmet()); //Built-in middleware 
+    app.use(morgan("dev")); //Third party middleware logs HTTP commands to make debugging easier
+
+    app.use("/", generalRoutes);
+    app.use("/owner", ownerRoutes); //owner route consist one route lvl middleware
+
+    app.use("/{*splat}", (req, res, next) => {
+      const err = new Error(`Can't find ${req.originalUrl} on the server`);
+      err.statusCode = 404;
+      next(err);
+    });
+
+    // 3. centralized error handling 
+    app.use((err, req, res, next) => {
+      err.statusCode = err.status || 500;
+      res.status(err.statusCode).json({
+        type:`https://www.geeksforgeeks.org/node-js/how-to-create-custom-error-handler-middleware-in-express/`,
+        title: `Can't find on the server`,
+        status: err.statusCode >= 400 && err.statusCode < 500 ? statusCode : "error",
+        detail: `requested route is not define on server`,
+        instance: `${req.originalUrl}`
+      });
+    });
+
+    try {
+        app.listen(process.env.PORT, () => {
+            console.log(`Server running on http://localhost:${process.env.PORT} ✅`);
+        });
+    } catch (error) {
+        console.log("Error", error.message)
+    }
+}main()

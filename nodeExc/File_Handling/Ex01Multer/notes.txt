@@ -1,0 +1,12 @@
+Multer:- Multer is primarily used for uploading files in Express applications with the help of 
+         "multipart/form-data". { enctype = "multipart/form-data" } is mandatory field to upload files on server.
+
+urlencoded to pass formdata
+
+• Steps to upload file on server using multer:- 
+  FrontEnd:- i. Create a form with inpute type "file"( accept file to upload)
+             ii. Add enctype = "multipart/form-data" specific field to accept file from frontend to upload on server.
+             iii. In action field insert the route from which file will get uploaded on server.
+  
+  BackEnd:- i. Implement builtIn middleware to pass form data from frontend "app.use(express.urlencoded({extended: false}))"
+            ii. create destination where all the uploaded file store.
