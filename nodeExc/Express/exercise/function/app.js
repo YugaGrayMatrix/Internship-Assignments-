@@ -4,6 +4,7 @@ import { generalRoutes } from "./src/routes/generalRoutes.js";
 import { ownerRoutes } from "./src/routes/ownerRoutes.js";
 import morgan from 'morgan';
 import { cleanEnv, port, str } from "envalid";
+import cors from "cors";
 
 
 import dotenv from "dotenv";
@@ -18,6 +19,10 @@ const env = cleanEnv(process.env, {
 console.log("All environment variable verified ✅")
 
 const app = express();
+app.use(cors({
+    origin: "http://127.0.0.1:5500",
+    credentials: true,
+}))
 
 
 async function main() {
