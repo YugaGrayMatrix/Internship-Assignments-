@@ -5,6 +5,7 @@ import { ownerRoutes } from "./src/routes/ownerRoutes.js";
 import morgan from 'morgan';
 import { cleanEnv, port, str } from "envalid";
 import cors from "cors";
+import compression from "compression";
 
 
 import dotenv from "dotenv";
@@ -27,7 +28,8 @@ app.use(cors({
 
 async function main() {
     app.use(express.json()); //Built-in middleware
-    app.use(helmet()) ; //Built-in middleware 
+    app.use(compression()); //Built-in middleware 
+    app.use(helmet()); //Built-in middleware 
     app.use(morgan("dev")); //Third party middleware logs HTTP commands to make debugging easier
     
     app.use("/", generalRoutes);

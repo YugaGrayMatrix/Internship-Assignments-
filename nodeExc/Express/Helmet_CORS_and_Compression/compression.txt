@@ -1,0 +1,9 @@
+Implemented compresion in ./exercise/app.js and compressed response on "http://localhost:5873/owner/states" from
+14.08kb to 3.86kb. Check before and after effect with postman, respected images are uploaded in same folder.
+
+compression:- We can use the compression module in order to do compression with Gzip compression. 
+              Gzip is the most widely used compression, especially for server and client interactions.
+              Compression helps in decreasing the amount of downloadable data in our NodeJS application, and 
+              it leads to an improvement in the performance of the application. This compression process can 
+              reduce the payload size dramatically above 70%.
+
