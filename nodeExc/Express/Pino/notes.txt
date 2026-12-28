@@ -1,0 +1,11 @@
+Pino in cofigure in "./exercise/src/config" and implemented in ownerAuth middleware.
+
+• Pino: - Pino is a fast, low-overhead JSON logging library for Node.js. It is designed for high- 
+          applications and outputs structured logs by default so log collectors can easily parse, filter, 
+          and search them.
+
+• Core Features:- i. Log levels. Pino includes six default levels (trace: 10, debug: 20, info: 30, warn: 40, error: 50, fatal: 60) plus silent. Only info and higher are emitted by default.
+                  ii. Child loggers. Use logger.child({ requestId }) to create lightweight scoped instances that automatically attach shared context (like request or trace IDs) to every log line.
+                  iii. Sensitive data redaction. Pass a redact array (e.g., redact: ['req.headers.authorization', 'password']) to automatically mask sensitive fields as [Redacted] before logs leave your app.
+                  iv. Worker thread transports. Use pino.transport() to offload log formatting and shipping (to files, Datadog, Loki, etc.) onto separate worker threads so logging never blocks the main Node.js event loop.
+                  v. Framework integrations. Built directly into Fastify (Fastify({ logger: true })) and supported in Express and other Node frameworks via pino-httpi.
