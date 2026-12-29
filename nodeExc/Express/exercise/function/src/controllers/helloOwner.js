@@ -3,6 +3,6 @@ export function helloOwner(req, res) {
   try {
     return res.send(`hello ${user}`);
   } catch (error) {
-    return res.status(404).send("Error", error)
+    return res.status(404).send("Error", error.message)
   }
 }
