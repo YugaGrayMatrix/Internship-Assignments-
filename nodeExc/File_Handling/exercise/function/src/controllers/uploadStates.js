@@ -13,7 +13,7 @@ export const uploadStates = (req, res) => {
                 instance: "http://localhost:5873/greeting/upload"
             })
         }
-        pinoLogger.info({body, file}, "user successfully uploaded file")
+        // pinoLogger.info({body, file}, "user successfully uploaded file")
         return res.status(201).json({
             message: "File uploaded successfully",
             file,
