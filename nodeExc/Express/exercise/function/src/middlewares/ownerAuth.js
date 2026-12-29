@@ -1,3 +1,7 @@
+import { pinoLogger } from "../config/pinoLogger.js"
+// import pino from "pino";
+// const logger = pino();
+
 export function ownerAuth(req, res, next) {
   const { user, password } = req.body ?? {};
 
@@ -24,5 +28,7 @@ export function ownerAuth(req, res, next) {
     });
   }
 
+  // logger.info({ user }, "Owner logged in");
+  pinoLogger.info({user, password}, "owner logged in successfully")
   next();
 }
