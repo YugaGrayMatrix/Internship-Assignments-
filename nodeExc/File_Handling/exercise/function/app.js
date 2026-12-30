@@ -7,6 +7,7 @@ import morgan from 'morgan';
 import { cleanEnv, port, str } from "envalid";
 import cors from "cors";
 import compression from "compression";
+import monitoring from "express-status-monitor";
 
 
 import dotenv from "dotenv";
@@ -21,6 +22,7 @@ const env = cleanEnv(process.env, {
 console.log("All environment variable verified ✅")
 
 const app = express();
+app.use(monitoring());
 app.use(cors({
     origin: "http://127.0.0.1:5500",
     credentials: true,
