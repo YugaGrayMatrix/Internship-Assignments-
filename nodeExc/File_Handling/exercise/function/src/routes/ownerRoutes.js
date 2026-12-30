@@ -10,11 +10,11 @@ export const ownerRoutes = express.Router();
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
-const sitesDir = path.join(__dirname, "../uploads/sites");
+const sitesDir = path.join(__dirname, "../../uploads/sites");
 
-ownerRoutes.use(ownerAuth);
+// ownerRoutes.use(ownerAuth);
 ownerRoutes.post(/^\/home$/, helloOwner);
 ownerRoutes.get(/^\/states$/, ownerStates);
 
 ownerRoutes.use("/sites", express.static(sitesDir));
-ownerRoutes.get("/sites-meta", ownerSites);
+ownerRoutes.get("/sites/meta/:filename", ownerSites);
