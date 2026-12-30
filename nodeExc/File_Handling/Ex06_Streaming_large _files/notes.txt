@@ -1,0 +1,14 @@
+Streaming:- Node.js Streams are used to handle I/O operations efficiently by processing data in a 
+            continuous flow. They help in:
+
+            i.Reading data from a source continuously.
+            ii.Writing data to a destination smoothly.
+            iii.Processing data in chunks instead of loading it all at once.
+            iv.Improving memory usage and performance during data transfer.
+
+
+            Types of Streams in Node.js:- 
+                1. Writable: We can write data to these streams.
+                2. Readable: We can read data from these streams.
+                3. Duplex: Streams that are both, Writable as well as Readable.
+                4. Transform: Streams that can modify or transform the data as it is written and read.
