@@ -6,12 +6,19 @@ export function ownerAuth(req, res, next) {
   const { user, password } = req.body ?? {};
 
   if (!user || !password) {
-    return res.status(400).type("application/problem+json").json({
-      type: "about:blank",
-      title: "Bad Request",
-      status: 400,
+    return res
+    .status(422)
+    .type("application/problem+json")
+    .json({
+      type: "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/400",
+      title: "Unprocessable Content",
+      status: 422,
       detail: "Both 'user' and 'password' are required in the request body.",
       instance: req.originalUrl,
+      errors: [
+        { field: "user", reason: "required" },
+        { field: "password", reason: "required" },
+      ],
     });
   }
 
