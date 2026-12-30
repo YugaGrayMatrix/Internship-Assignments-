@@ -1,0 +1,19 @@
+Note:- Disk and memory storage is implemented in "./File_Handling/exercise/function/routes/adminRoutes"
+Note:- A one can upload file(only text files) on server without disk
+
+Theory:-
+Disk vs memory storage:- disk storage writes files directly to the server’s hard drive/SSD, 
+                         while memory storage holds files temporarily in RAM as a Buffer.
+
+
+1. Disk Storage (fs / multer.diskStorage)
+
+When a file arrives, Node.js streams it in small chunks straight to a folder on your server.
+• Pros. Because it writes in chunks, a 2GB video upload won't spike your server's RAM usage.
+• Cons. Disk I/O is slower. You also have to write cleanup logic (fs.unlink) to delete temporary files once you are done with them, or your server's hard drive will eventually fill up.
+
+2. Memory Storage (multer.memoryStorage)
+
+Node.js reads the entire incoming file into RAM and exposes it as a Buffer (e.g., req.file.buffer).
+• Pros. Extremely fast and convenient if you need to immediately manipulate the file (like resizing an image with sharp) or forward it straight to an external bucket like AWS S3 or Cloudinary without cluttering your local disk.
+• Cons. If 50 users upload a 20MB file at the exact same second, your Node process suddenly needs 1GB of free RAM. On standard cloud containers (which often have 512MB–1GB RAM), this will crash your server.

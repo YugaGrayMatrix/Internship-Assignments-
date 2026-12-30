@@ -1,0 +1,5 @@
+Note- multiupload is implemented in "./File_Handling/exercise/function/routes/adminRoutes"
+
+Theory:-
+Multer provides specific middleware methods depending on whether you are uploading one file, 
+a list of files under one field, or files across multiple distinct fields.

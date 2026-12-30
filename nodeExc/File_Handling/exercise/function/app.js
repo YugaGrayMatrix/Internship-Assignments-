@@ -2,6 +2,7 @@ import express from "express";
 import helmet from "helmet";
 import { generalRoutes } from "./src/routes/generalRoutes.js";
 import { ownerRoutes } from "./src/routes/ownerRoutes.js";
+import { adminRoutes } from "./src/routes/adminRoutes.js";
 import morgan from 'morgan';
 import { cleanEnv, port, str } from "envalid";
 import cors from "cors";
@@ -34,6 +35,7 @@ async function main() {
     app.use(morgan("dev")); //Third party middleware logs HTTP commands to make debugging easier
 
     app.use("/", generalRoutes);
+    app.use("/admin", adminRoutes);
     app.use("/owner", ownerRoutes); //owner route consist one route lvl middleware
 
     app.use("/{*splat}", (req, res, next) => {
