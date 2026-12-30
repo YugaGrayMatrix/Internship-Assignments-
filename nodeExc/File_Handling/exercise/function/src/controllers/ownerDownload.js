@@ -1,4 +1,5 @@
 import path from "path";
+import fs from "fs";
 
 const ALLOWED_FOLDERS = {
   sites: path.resolve("uploads/sites"),
@@ -33,8 +34,14 @@ export const ownerDownload = (req, res, next) => {
 
     const filePath = path.join(baseDir, safeName);
 
-    return res.download(filePath, safeName, (error) => {
-      if (!error) return;
+    const stream = fs.createReadStream(filePath);
+
+    stream.on("open", () => {
+      res.attachment(safeName);
+      stream.pipe(res);
+    });
+
+    stream.on("error", (error) => {
       if (res.headersSent) return;
 
       if (error.code === "ENOENT") {
@@ -49,7 +56,30 @@ export const ownerDownload = (req, res, next) => {
 
       return next(error);
     });
-  } catch (error) {
-    return res.status(400).send("something went wrong");
-  }
-};
+
+    return;
+    } catch (error) {
+      return res.status(400).send("something went wrong");
+    }
+  };
+
+//     return res.download(filePath, safeName, (error) => {
+//       if (!error) return;
+//       if (res.headersSent) return;
+
+//       if (error.code === "ENOENT") {
+//         return res.status(404).json({
+//           type: "about:blank",
+//           title: "Not Found",
+//           status: 404,
+//           detail: "Requested file does not exist.",
+//           instance: req.originalUrl,
+//         });
+//       }
+
+//       return next(error);
+//     });
+//   } catch (error) {
+//     return res.status(400).send("something went wrong");
+//   }
+// };
