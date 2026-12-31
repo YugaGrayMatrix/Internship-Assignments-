@@ -6,18 +6,19 @@ import { saveToDisk } from "../middlewares/saveToDisk.js";
 
 export const adminRoutes = express.Router();
 
-const allowedFileSize = 1024 * 1024 * 5//MB
-const allowedFileType = ["text/plain", "image/png", "image/jpeg"]
+const maxStatsFileSize = 1024 * 15//KB
+const maxSiteFileSize = 1024 * 1024 * 5//MB
+const allowedFileType = ["image/png", "image/jpeg", "text/csv"]
 
-const memoSave = multer({
+const memoSave = (maxFileSize) => multer({
     storage: multer.memoryStorage(),
     limits:{
-        fileSize: allowedFileSize,
+        fileSize: maxFileSize,
     },
     fileFilter(req, file, cb){
         if(!allowedFileType.includes(file.mimetype)){
             const err = new Error(`Selected file is not allowed to upload pls choose between ${allowedFileType}`)
-            err.statusCode = 415
+            err.status = 415
             return cb(err)
         }
         return cb(null, true)
@@ -36,5 +37,5 @@ const memoSave = multer({
 // const upload = multer({ dest: "uploads/", memoSave});
 // const post = multer({ storage, memoSave });
 
-adminRoutes.post("/upload/stats", memoSave.single("stats"), saveToDisk, uploadStats);
-adminRoutes.post("/upload/sites", memoSave.array("siteProgress", 5), saveToDisk, uploadSites);
+adminRoutes.post("/upload/stats", memoSave(maxStatsFileSize).single("stats"), saveToDisk, uploadStats);
+adminRoutes.post("/upload/sites", memoSave(maxSiteFileSize).array("siteProgress", 5), saveToDisk, uploadSites);

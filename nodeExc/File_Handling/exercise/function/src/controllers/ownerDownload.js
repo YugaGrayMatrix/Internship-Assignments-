@@ -46,7 +46,7 @@ export const ownerDownload = (req, res, next) => {
 
       if (error.code === "ENOENT") {
         return res.status(404).json({
-          type: "about:blank",
+          type: "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/404",
           title: "Not Found",
           status: 404,
           detail: "Requested file does not exist.",

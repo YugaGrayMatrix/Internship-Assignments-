@@ -49,10 +49,19 @@ async function main() {
     // 3. centralized error handling 
     app.use((err, req, res, next) => {
       err.statusCode = err.status || 500;
+      if (err.statusCode === 415){
+        return res.status(415).json({
+          type: "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/415",
+          title: "Unsupported Media Type",
+          status: 415,
+          detail: "The request media type is not supported.",
+          instance: req.originalUrl,
+        });       
+      }
       res.status(err.statusCode).json({
-        type:`https://www.geeksforgeeks.org/node-js/how-to-create-custom-error-handler-middleware-in-express/`,
+        type:`https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/404`,
         title: `Can't find on the server`,
-        status: err.statusCode >= 400 && err.statusCode < 500 ? statusCode : "error",
+        status: 404,
         detail: `requested route is not define on server`,
         instance: `${req.originalUrl}`
       });
