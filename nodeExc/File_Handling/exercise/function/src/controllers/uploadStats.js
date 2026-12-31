@@ -1,6 +1,6 @@
 import express from "express";
 import { pinoLogger } from "../config/pinoLogger.js";
-import csvtojson from "csvtojson";
+import fs from "fs/promises";
 
 export const uploadStats = async(req, res) => {
     const { body, file } = req
@@ -14,13 +14,14 @@ export const uploadStats = async(req, res) => {
                 instance: "http://localhost:5873/greeting/upload"
             })
         }
-
-        const data = await csvtojson().fromFile(file.path);
+        
+        const raw = await fs.readFile(file.path, "utf8");
+        const data = JSON.parse(raw);
 
         // pinoLogger.info({body, file}, "user successfully uploaded file")
         return res.status(201).json({
             message: "File uploaded successfully",
-            data
+            data,
         })
     } catch (error) {
         return res.status(400).json({

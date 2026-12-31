@@ -1,7 +1,0 @@
-metric,value,unit,period,region,status
-Total Orders,42,orders,2026-12,Maharashtra,reported
-Pending Orders,10,orders,2026-12,Maharashtra,reported
-Delivered Orders,32,orders,2026-12,Maharashtra,reported
-Gross Revenue,184650,INR,2026-12,Maharashtra,reported
-Average Order Value,4396.43,INR,2026-12,Maharashtra,reported
-Fulfillment Rate,76.19,percent,2026-12,Maharashtra,reported
