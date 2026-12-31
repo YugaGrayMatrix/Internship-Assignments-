@@ -1,0 +1,50 @@
+[
+  {
+    "metric": "Total Orders",
+    "value": "42",
+    "unit": "orders",
+    "period": "2026-12",
+    "region": "Maharashtra",
+    "status": "reported"
+  },
+  {
+    "metric": "Pending Orders",
+    "value": "10",
+    "unit": "orders",
+    "period": "2026-12",
+    "region": "Maharashtra",
+    "status": "reported"
+  },
+  {
+    "metric": "Delivered Orders",
+    "value": "32",
+    "unit": "orders",
+    "period": "2026-12",
+    "region": "Maharashtra",
+    "status": "reported"
+  },
+  {
+    "metric": "Gross Revenue",
+    "value": "184650",
+    "unit": "INR",
+    "period": "2026-12",
+    "region": "Maharashtra",
+    "status": "reported"
+  },
+  {
+    "metric": "Average Order Value",
+    "value": "4396.43",
+    "unit": "INR",
+    "period": "2026-12",
+    "region": "Maharashtra",
+    "status": "reported"
+  },
+  {
+    "metric": "Fulfillment Rate",
+    "value": "76.19",
+    "unit": "percent",
+    "period": "2026-12",
+    "region": "Maharashtra",
+    "status": "reported"
+  }
+]

@@ -1,21 +1,21 @@
-"orderId","status","customer","city","amount","currency","items","paymentMethod","createdAt","deliveredAt","carrier","trackingCode","notes"
-"ORD-2026-1001","delivered","Aarav Kulkarni","Mumbai","3363","INR","3","UPI","2026-12-01T09:15:00Z","2026-12-03T16:30:00Z","BlueDart","TRK0082910001","Delivered within SLA window."
-"ORD-2026-1002","delivered","Priya Deshmukh","Pune","3976","INR","4","Card","2026-12-02T09:15:00Z","2026-12-04T16:30:00Z","Delhivery","TRK0082910002","Awaiting warehouse slot allocation."
-"ORD-2026-1003","delivered","Rohan Joshi","Thane","4589","INR","5","NetBanking","2026-12-03T09:15:00Z","2026-12-05T16:30:00Z","Shadowfax","TRK0082910003","Signed by recipient; no damage reported."
-"ORD-2026-1004","pending","Neha Patil","Navi Mumbai","5202","INR","6","UPI","2026-12-04T09:15:00Z","","DTDC","TRK0082910004","Pending linehaul dispatch from hub."
-"ORD-2026-1005","inTransit","Vikram Gokhale","Nagpur","5815","INR","2","Card","2026-12-05T09:15:00Z","","EcomExpress","TRK0082910005","Customer requested morning delivery."
-"ORD-2026-1006","delivered","Ananya Sawant","Nashik","6428","INR","3","NetBanking","2026-12-06T09:15:00Z","2026-12-08T16:30:00Z","BlueDart","TRK0082910006","Address re-confirmation completed."
-"ORD-2026-1007","delivered","Siddharth Bhosale","Aurangabad","7041","INR","4","UPI","2026-12-07T09:15:00Z","2026-12-09T16:30:00Z","Delhivery","TRK0082910007","Invoice emailed after delivery."
-"ORD-2026-1008","pending","Kavita More","Kolhapur","3054","INR","5","Card","2026-12-08T09:15:00Z","","Shadowfax","TRK0082910008","Delivered within SLA window."
-"ORD-2026-1009","delivered","Aditya Shinde","Mumbai","3667","INR","6","NetBanking","2026-12-09T09:15:00Z","2026-12-11T16:30:00Z","DTDC","TRK0082910009","Awaiting warehouse slot allocation."
-"ORD-2026-1010","inTransit","Pooja Jadhav","Pune","4280","INR","2","UPI","2026-12-10T09:15:00Z","","EcomExpress","TRK0082910010","Signed by recipient; no damage reported."
-"ORD-2026-1011","delivered","Karan Chavan","Thane","4893","INR","3","Card","2026-12-11T09:15:00Z","2026-12-13T16:30:00Z","BlueDart","TRK0082910011","Pending linehaul dispatch from hub."
-"ORD-2026-1012","pending","Meera Rane","Navi Mumbai","5506","INR","4","NetBanking","2026-12-12T09:15:00Z","","Delhivery","TRK0082910012","Customer requested morning delivery."
-"ORD-2026-1013","delivered","Nikhil Pawar","Nagpur","6119","INR","5","UPI","2026-12-13T09:15:00Z","2026-12-15T16:30:00Z","Shadowfax","TRK0082910013","Address re-confirmation completed."
-"ORD-2026-1014","delivered","Divya Nair","Nashik","6732","INR","6","Card","2026-12-14T09:15:00Z","2026-12-16T16:30:00Z","DTDC","TRK0082910014","Invoice emailed after delivery."
-"ORD-2026-1015","inTransit","Harshvardhan Naik","Aurangabad","7345","INR","2","NetBanking","2026-12-15T09:15:00Z","","EcomExpress","TRK0082910015","Delivered within SLA window."
-"ORD-2026-1016","pending","Snehal Kadam","Kolhapur","3358","INR","3","UPI","2026-12-16T09:15:00Z","","BlueDart","TRK0082910016","Awaiting warehouse slot allocation."
-"ORD-2026-1017","delivered","Pranav Mane","Mumbai","3971","INR","4","Card","2026-12-17T09:15:00Z","2026-12-19T16:30:00Z","Delhivery","TRK0082910017","Signed by recipient; no damage reported."
-"ORD-2026-1018","delivered","Tanvi Dixit","Pune","4584","INR","5","NetBanking","2026-12-18T09:15:00Z","2026-12-20T16:30:00Z","Shadowfax","TRK0082910018","Pending linehaul dispatch from hub."
-"ORD-2026-1019","delivered","Bhushan Sheth","Thane","5197","INR","6","UPI","2026-12-19T09:15:00Z","2026-12-21T16:30:00Z","DTDC","TRK0082910019","Customer requested morning delivery."
-"ORD-2026-1020","pending","Komal Limaye","Navi Mumbai","5810","INR","2","Card","2026-12-20T09:15:00Z","","EcomExpress","TRK0082910020","Address re-confirmation completed."
+orderId,status,customer,city,amount,currency,items,paymentMethod,createdAt,deliveredAt,carrier,trackingCode,notes
+ORD-2026-1001,delivered,Aarav Kulkarni,Mumbai,3363,INR,3,UPI,2026-12-01T09:15:00Z,2026-12-03T16:30:00Z,BlueDart,TRK0082910001,Delivered within SLA window.
+ORD-2026-1002,delivered,Priya Deshmukh,Pune,3976,INR,4,Card,2026-12-02T09:15:00Z,2026-12-04T16:30:00Z,Delhivery,TRK0082910002,Awaiting warehouse slot allocation.
+ORD-2026-1003,delivered,Rohan Joshi,Thane,4589,INR,5,NetBanking,2026-12-03T09:15:00Z,2026-12-05T16:30:00Z,Shadowfax,TRK0082910003,Signed by recipient; no damage reported.
+ORD-2026-1004,pending,Neha Patil,Navi Mumbai,5202,INR,6,UPI,2026-12-04T09:15:00Z,,DTDC,TRK0082910004,Pending linehaul dispatch from hub.
+ORD-2026-1005,inTransit,Vikram Gokhale,Nagpur,5815,INR,2,Card,2026-12-05T09:15:00Z,,EcomExpress,TRK0082910005,Customer requested morning delivery.
+ORD-2026-1006,delivered,Ananya Sawant,Nashik,6428,INR,3,NetBanking,2026-12-06T09:15:00Z,2026-12-08T16:30:00Z,BlueDart,TRK0082910006,Address re-confirmation completed.
+ORD-2026-1007,delivered,Siddharth Bhosale,Aurangabad,7041,INR,4,UPI,2026-12-07T09:15:00Z,2026-12-09T16:30:00Z,Delhivery,TRK0082910007,Invoice emailed after delivery.
+ORD-2026-1008,pending,Kavita More,Kolhapur,3054,INR,5,Card,2026-12-08T09:15:00Z,,Shadowfax,TRK0082910008,Delivered within SLA window.
+ORD-2026-1009,delivered,Aditya Shinde,Mumbai,3667,INR,6,NetBanking,2026-12-09T09:15:00Z,2026-12-11T16:30:00Z,DTDC,TRK0082910009,Awaiting warehouse slot allocation.
+ORD-2026-1010,inTransit,Pooja Jadhav,Pune,4280,INR,2,UPI,2026-12-10T09:15:00Z,,EcomExpress,TRK0082910010,Signed by recipient; no damage reported.
+ORD-2026-1011,delivered,Karan Chavan,Thane,4893,INR,3,Card,2026-12-11T09:15:00Z,2026-12-13T16:30:00Z,BlueDart,TRK0082910011,Pending linehaul dispatch from hub.
+ORD-2026-1012,pending,Meera Rane,Navi Mumbai,5506,INR,4,NetBanking,2026-12-12T09:15:00Z,,Delhivery,TRK0082910012,Customer requested morning delivery.
+ORD-2026-1013,delivered,Nikhil Pawar,Nagpur,6119,INR,5,UPI,2026-12-13T09:15:00Z,2026-12-15T16:30:00Z,Shadowfax,TRK0082910013,Address re-confirmation completed.
+ORD-2026-1014,delivered,Divya Nair,Nashik,6732,INR,6,Card,2026-12-14T09:15:00Z,2026-12-16T16:30:00Z,DTDC,TRK0082910014,Invoice emailed after delivery.
+ORD-2026-1015,inTransit,Harshvardhan Naik,Aurangabad,7345,INR,2,NetBanking,2026-12-15T09:15:00Z,,EcomExpress,TRK0082910015,Delivered within SLA window.
+ORD-2026-1016,pending,Snehal Kadam,Kolhapur,3358,INR,3,UPI,2026-12-16T09:15:00Z,,BlueDart,TRK0082910016,Awaiting warehouse slot allocation.
+ORD-2026-1017,delivered,Pranav Mane,Mumbai,3971,INR,4,Card,2026-12-17T09:15:00Z,2026-12-19T16:30:00Z,Delhivery,TRK0082910017,Signed by recipient; no damage reported.
+ORD-2026-1018,delivered,Tanvi Dixit,Pune,4584,INR,5,NetBanking,2026-12-18T09:15:00Z,2026-12-20T16:30:00Z,Shadowfax,TRK0082910018,Pending linehaul dispatch from hub.
+ORD-2026-1019,delivered,Bhushan Sheth,Thane,5197,INR,6,UPI,2026-12-19T09:15:00Z,2026-12-21T16:30:00Z,DTDC,TRK0082910019,Customer requested morning delivery.
+ORD-2026-1020,pending,Komal Limaye,Navi Mumbai,5810,INR,2,Card,2026-12-20T09:15:00Z,,EcomExpress,TRK0082910020,Address re-confirmation completed.
