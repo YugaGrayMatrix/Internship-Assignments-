@@ -1,6 +1,6 @@
 import express from "express";
 import multer from "multer";
-import { uploadStates } from "../controllers/uploadStates.js";
+import { uploadStats } from "../controllers/uploadStats.js";
 import { uploadSites } from "../controllers/uploadSites.js"
 import { saveToDisk } from "../middlewares/saveToDisk.js";
 
@@ -36,5 +36,5 @@ const memoSave = multer({
 // const upload = multer({ dest: "uploads/", memoSave});
 // const post = multer({ storage, memoSave });
 
-adminRoutes.post("/upload/states", memoSave.single("states"), saveToDisk, uploadStates);
+adminRoutes.post("/upload/stats", memoSave.single("stats"), saveToDisk, uploadStats);
 adminRoutes.post("/upload/sites", memoSave.array("siteProgress", 5), saveToDisk, uploadSites);

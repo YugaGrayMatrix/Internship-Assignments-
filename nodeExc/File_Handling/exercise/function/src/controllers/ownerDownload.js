@@ -3,7 +3,7 @@ import fs from "fs";
 
 const ALLOWED_FOLDERS = {
   sites: path.resolve("uploads/sites"),
-  states: path.resolve("uploads/states"),
+  stats: path.resolve("uploads/stats"),
 };
 
 export const ownerDownload = (req, res, next) => {
@@ -16,7 +16,7 @@ export const ownerDownload = (req, res, next) => {
         type: "about:blank",
         title: "Invalid Folder",
         status: 400,
-        detail: "Folder must be either 'sites' or 'states'.",
+        detail: "Folder must be either 'sites' or 'stats'.",
         instance: req.originalUrl,
       });
     }

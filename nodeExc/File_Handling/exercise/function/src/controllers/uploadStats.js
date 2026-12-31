@@ -1,7 +1,7 @@
 import express from "express";
 import { pinoLogger } from "../config/pinoLogger.js";
 
-export const uploadStates = (req, res) => {
+export const uploadStats = (req, res) => {
     const { body, file } = req
     try {
         if(!req.file){

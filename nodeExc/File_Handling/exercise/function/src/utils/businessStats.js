@@ -1,4 +1,4 @@
-export const businessStates = {
+export const businessStats = {
   "success": true,
   "message": "Data sent successfully",
   "data": {
@@ -80,7 +80,7 @@ export const businessStates = {
   "meta": {
     "timestamp": "2026-12-23T06:47:00Z",
     "version": "1.0.0",
-    "requestScope": "owner/states",
-    "schema": "owner-states-report-v1"
+    "requestScope": "owner/stats",
+    "schema": "owner-stats-report-v1"
   }
 }

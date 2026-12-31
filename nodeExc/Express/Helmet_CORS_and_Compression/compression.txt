@@ -1,4 +1,4 @@
-Implemented compresion in ./exercise/app.js and compressed response on "http://localhost:5873/owner/states" from
+Implemented compresion in ./exercise/app.js and compressed response on "http://localhost:5873/owner/stats" from
 14.08kb to 3.86kb. Check before and after effect with postman, respected images are uploaded in same folder.
 
 compression:- We can use the compression module in order to do compression with Gzip compression. 

@@ -3,7 +3,7 @@ import path from "path";
 import { fileURLToPath } from "url";
 import { helloOwner } from "../controllers/helloOwner.js";
 import { ownerAuth } from "../middlewares/ownerAuth.js";
-import { ownerStates } from "../controllers/ownerStates.js";
+import { ownerStats } from "../controllers/ownerStats.js";
 import { ownerSites } from "../controllers/ownerSites.js";
 import { ownerDownload } from "../controllers/ownerDownload.js";
 
@@ -15,7 +15,7 @@ const sitesDir = path.join(__dirname, "../../uploads/sites");
 
 ownerRoutes.use(ownerAuth);
 ownerRoutes.post(/^\/home$/, helloOwner);
-ownerRoutes.get(/^\/states$/, ownerStates);
+ownerRoutes.get(/^\/stats$/, ownerStats);
 
 ownerRoutes.use("/sites", express.static(sitesDir));
 ownerRoutes.get("/sites/meta/:filename", ownerSites);

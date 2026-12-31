@@ -1,7 +1,7 @@
 import express from "express";
-import { businessStates } from "../utils/businessStates.js"
+import { businessStats } from "../utils/businessStats.js"
 
-export const ownerStates = (req, res) => {
+export const ownerStats = (req, res) => {
     try {
         // return res.json({
         //   "success": true,
@@ -15,7 +15,7 @@ export const ownerStates = (req, res) => {
         //     "timestamp": "2026-12-23T06:47:00Z"
         //   }
         // })
-        return res.json(businessStates)
+        return res.json(businessStats)
     } catch (error) {
         return res.status(400).send("something went wrong")
     }

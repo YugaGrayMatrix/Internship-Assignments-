@@ -7,7 +7,7 @@ export async function saveToDisk(req, res, next) {
 
     if (req.file) {
       const filename = `${Date.now()}-${req.file.fieldname}-${req.file.originalname}`;
-      const filepath = path.join("uploads/states", filename);
+      const filepath = path.join("uploads/stats", filename);
       await fs.writeFile(filepath, req.file.buffer);
       req.file.filename = filename;
       req.file.path = filepath;
